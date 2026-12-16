@@ -44,12 +44,16 @@ jobs:
 
       - name: Decode Release Keystore (optional)
         id: keystore
-        if: ${{ inputs.build_type == 'release' && secrets.GUA_KEYSTORE_BASE64 != '' }}
         env:
+          BUILD_TYPE: ${{ inputs.build_type || 'debug' }}
           GUA_KEYSTORE_BASE64: ${{ secrets.GUA_KEYSTORE_BASE64 }}
         run: |
-          echo "$GUA_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/gua-release.jks"
-          echo "path=$RUNNER_TEMP/gua-release.jks" >> "$GITHUB_OUTPUT"
+          if [ "$BUILD_TYPE" = "release" ] && [ -n "$GUA_KEYSTORE_BASE64" ]; then
+            echo "$GUA_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/gua-release.jks"
+            echo "path=$RUNNER_TEMP/gua-release.jks" >> "$GITHUB_OUTPUT"
+          else
+            echo "path=" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Run Unit Tests
         working-directory: android
@@ -59,6 +63,7 @@ jobs:
         id: build_apk
         working-directory: android
         env:
+          BUILD_TYPE: ${{ inputs.build_type || 'debug' }}
           GUA_ARTC_APP_ID: ${{ secrets.GUA_ARTC_APP_ID }}
           GUA_ARTC_APP_KEY: ${{ secrets.GUA_ARTC_APP_KEY }}
           GUA_LIVE_PUSH_DOMAIN: ${{ secrets.GUA_LIVE_PUSH_DOMAIN }}
@@ -75,7 +80,7 @@ jobs:
           GUA_KEY_ALIAS: ${{ secrets.GUA_KEY_ALIAS }}
           GUA_KEY_PASSWORD: ${{ secrets.GUA_KEY_PASSWORD }}
         run: |
-          if [ "${{ inputs.build_type }}" = "release" ] && [ -n "$GUA_KEYSTORE_PATH" ]; then
+          if [ "$BUILD_TYPE" = "release" ] && [ -n "$GUA_KEYSTORE_PATH" ]; then
             ./gradlew assembleRelease --no-daemon
             echo "apk_path=android/app/build/outputs/apk/release/app-release.apk" >> "$GITHUB_OUTPUT"
             echo "artifact_name=gua-release-apk" >> "$GITHUB_OUTPUT"
@@ -88,10 +93,12 @@ jobs:
       - name: Check secret safety before uploading APK artifact
         id: safety
         env:
-          HAS_KEYS: ${{ secrets.GUA_ARTC_APP_KEY != '' || secrets.GUA_LIVE_AUTH_KEY != '' || secrets.GUA_OSS_ACCESS_KEY_SECRET != '' }}
+          K_ARTC: ${{ secrets.GUA_ARTC_APP_KEY }}
+          K_LIVE: ${{ secrets.GUA_LIVE_AUTH_KEY }}
+          K_OSS: ${{ secrets.GUA_OSS_ACCESS_KEY_SECRET }}
           IS_PRIVATE: ${{ github.event.repository.private }}
         run: |
-          if [ "$IS_PRIVATE" != "true" ] && [ "$HAS_KEYS" = "true" ]; then
+          if [ "$IS_PRIVATE" != "true" ] && [ -n "${K_ARTC}${K_LIVE}${K_OSS}" ]; then
             echo "::warning::仓库当前为 Public，已自动阻止上传含真实阿里云密钥的 APK Artifact。请先将仓库改为 Private 后再通过 Actions 自动出包下载！"
             echo "allow_upload=false" >> "$GITHUB_OUTPUT"
           else
