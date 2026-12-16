@@ -16,6 +16,7 @@ android/local.properties
 
 # Android / Gradle
 android/.gradle/
+android/.kotlin/
 android/build/
 android/*/build/
 android/captures/

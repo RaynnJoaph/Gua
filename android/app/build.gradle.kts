@@ -54,9 +54,33 @@ android {
         buildConfigField("String", "GUA_OSS_PUBLIC_BASE_URL", "\"${prop("GUA_OSS_PUBLIC_BASE_URL")}\"")
     }
 
+    val keystorePath = prop("GUA_KEYSTORE_PATH")
+    val keystorePassword = prop("GUA_KEYSTORE_PASSWORD")
+    val keyAliasName = prop("GUA_KEY_ALIAS")
+    val keyPasswordValue = prop("GUA_KEY_PASSWORD")
+    val hasReleaseSigning = keystorePath.isNotBlank() &&
+        keystorePassword.isNotBlank() &&
+        keyAliasName.isNotBlank() &&
+        keyPasswordValue.isNotBlank() &&
+        file(keystorePath).exists()
+
+    signingConfigs {
+        if (hasReleaseSigning) {
+            create("release") {
+                storeFile = file(keystorePath)
+                storePassword = keystorePassword
+                keyAlias = keyAliasName
+                keyPassword = keyPasswordValue
+            }
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = false
+            if (hasReleaseSigning) {
+                signingConfig = signingConfigs.getByName("release")
+            }
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
