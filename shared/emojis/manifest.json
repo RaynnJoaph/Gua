@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "syntax": "::([a-zA-Z0-9_-]{1,24})::",
+  "emojis": [
+    { "code": "heart", "label": "比心", "file": "heart.svg" },
+    { "code": "doge", "label": "狗头", "file": "doge.svg" },
+    { "code": "fire", "label": "燃起来", "file": "fire.svg" },
+    { "code": "gg", "label": "GG", "file": "gg.svg" }
+  ]
+}

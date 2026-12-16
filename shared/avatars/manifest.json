@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "avatars": [
+    { "id": 0, "key": "orange_cat", "label": "橘猫", "file": "avatar_0.svg", "bg": "#FFEDD5" },
+    { "id": 1, "key": "shiba", "label": "柴犬", "file": "avatar_1.svg", "bg": "#FEF9C3" },
+    { "id": 2, "key": "cool_frog", "label": "墨镜青蛙", "file": "avatar_2.svg", "bg": "#DCFCE7" },
+    { "id": 3, "key": "gamer_bear", "label": "耳机小熊", "file": "avatar_3.svg", "bg": "#F3E8FF" },
+    { "id": 4, "key": "astronaut", "label": "宇航员", "file": "avatar_4.svg", "bg": "#1E1B4B" },
+    { "id": 5, "key": "penguin", "label": "企鹅", "file": "avatar_5.svg", "bg": "#E0F2FE" },
+    { "id": 6, "key": "ghost", "label": "小幽灵", "file": "avatar_6.svg", "bg": "#312E81" },
+    { "id": 7, "key": "fox", "label": "樱花狐狸", "file": "avatar_7.svg", "bg": "#FFE4E6" }
+  ]
+}

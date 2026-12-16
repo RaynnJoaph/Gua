@@ -1,0 +1,100 @@
+{
+  "presence_live": {
+    "v": 1,
+    "k": "presence",
+    "uid": "u_8f3a",
+    "ts": 1765800000000,
+    "d": {
+      "name": "老王",
+      "avatar": 0,
+      "joinedAt": 1765799100000,
+      "liveStream": "laowang"
+    }
+  },
+  "presence_idle": {
+    "v": 1,
+    "k": "presence",
+    "uid": "u_2c91",
+    "ts": 1765800003000,
+    "d": {
+      "name": "阿瓜",
+      "avatar": 3,
+      "joinedAt": 1765799500000,
+      "liveStream": null
+    }
+  },
+  "chat_text": {
+    "v": 1,
+    "k": "chat",
+    "uid": "u_8f3a",
+    "ts": 1765800012345,
+    "d": {
+      "id": "01JEXX9K2M8F3A001",
+      "name": "老王",
+      "avatar": 0,
+      "type": "text",
+      "body": {
+        "text": "兄弟们快上线::heart::"
+      }
+    }
+  },
+  "chat_file_image": {
+    "v": 1,
+    "k": "chat",
+    "uid": "u_8f3a",
+    "ts": 1765800023456,
+    "d": {
+      "id": "01JEXX9K2M8F3A002",
+      "name": "老王",
+      "avatar": 0,
+      "type": "file",
+      "body": {
+        "kind": "image",
+        "url": "https://bucket.oss-cn-hangzhou.aliyuncs.com/gua/20261215/boss.webp",
+        "fileName": "boss.webp",
+        "mime": "image/webp",
+        "size": 524280,
+        "w": 1920,
+        "h": 1080,
+        "dur": 0
+      }
+    }
+  },
+  "sync_req": {
+    "v": 1,
+    "k": "sync_req",
+    "uid": "u_2c91",
+    "ts": 1765800600000,
+    "d": {
+      "reqId": "s_7712",
+      "targetUid": "u_8f3a",
+      "sinceTs": 1765799970000,
+      "limit": 100
+    }
+  },
+  "sync_res": {
+    "v": 1,
+    "k": "sync_res",
+    "uid": "u_8f3a",
+    "ts": 1765800600120,
+    "d": {
+      "reqId": "s_7712",
+      "toUid": "u_2c91",
+      "idx": 1,
+      "tot": 1,
+      "items": [
+        {
+          "id": "01JEXX9K2M8F3A001",
+          "uid": "u_8f3a",
+          "ts": 1765800012345,
+          "name": "老王",
+          "avatar": 0,
+          "type": "text",
+          "body": {
+            "text": "兄弟们快上线::heart::"
+          }
+        }
+      ]
+    }
+  }
+}
